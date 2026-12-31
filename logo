@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Matchpoint Books Logo">
+  <circle cx="100" cy="100" r="86" fill="#ffffff" stroke="#0c203b" stroke-width="10" />
+  <path d="M58 106 L88 134 L132 76" fill="none" stroke="#007e7a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="144" cy="61" r="8.5" fill="#e5b126" />
+</svg>
