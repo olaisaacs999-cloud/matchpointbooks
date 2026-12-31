@@ -1,35 +1,24 @@
-// Mobile navigation toggle
-const menuToggle = document.getElementById('menuToggle');
-const siteNav = document.getElementById('siteNav');
+// Put your business WhatsApp number here in international format, digits only, e.g. '2348012345678'
+const WHATSAPP_NUMBER = '';
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = siteNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', isOpen);
-});
+const toggle = document.getElementById('menuToggle');
+const nav = document.getElementById('siteNav');
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+};
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (e) => { if (e.target.tagName === 'A') setMenu(false); });
 
-siteNav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    siteNav.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// FAQ accordion
-document.querySelectorAll('.faq-question').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const item = btn.parentElement;
-    const isActive = item.classList.toggle('active');
-    btn.setAttribute('aria-expanded', isActive);
-  });
-});
-
-// Lead capture form confirmation
-const leadForm = document.getElementById('leadForm');
-const formMessage = document.getElementById('formMessage');
-
-leadForm.addEventListener('submit', (e) => {
+document.getElementById('leadForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const name = document.getElementById('fullName').value.trim();
-  formMessage.textContent = `Thanks, ${name}! Your request has been recorded.`;
-  leadForm.reset();
+  const data = new FormData(e.target);
+  const message = document.getElementById('formMessage');
+  if (!WHATSAPP_NUMBER) {
+    message.textContent = 'This form is not connected yet, so your request was not sent.';
+    return;
+  }
+  const text = `Hello Matchpoint Books, my name is ${data.get('name')}. My WhatsApp number is ${data.get('whatsapp')}. I would like help with ${data.get('service')}.`;
+  message.textContent = 'Opening WhatsApp. Press send there to complete your request.';
+  window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 });
