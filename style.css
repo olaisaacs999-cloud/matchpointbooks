@@ -65,3 +65,6 @@ footer h2{color:#fff;font-size:15px;margin:0}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @media (max-width:360px){main{padding:0 14px}.btn{font-size:16px}.lead{grid-template-columns:110px 1fr}.lead img{width:110px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Button that stays at the bottom of the screen */
+.floating{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 44px);max-width:386px;text-align:center;box-shadow:0 4px 14px #0004}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
